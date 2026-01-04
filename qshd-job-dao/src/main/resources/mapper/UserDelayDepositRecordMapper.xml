@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gizwits.lease.wallet.dao.UserDelayDepositRecordDao">
+
+	<!-- 查询 延押到期用户 -->
+	<select id="queryDelayDepositExpireList" resultType="com.gizwits.lease.wallet.dto.UserDelayDepositRecordDTO">
+		select
+			r.id,
+			r.user_id as userId,
+			u.mobile,
+			r.start_time as startTime,
+			r.end_time as endTime,
+			r.delay_money as delayMoney,
+			r.delay_days as delayDays,
+			r.charge_order_no as chargeOrderNo,
+			r.company_id as companyId,
+			r.company_name as companyName,
+			r.`status`,
+			r.is_deleted as isDeleted,
+			r.ctime,
+			r.utime,
+			r.province,
+			r.city
+		from user_delay_deposit_record r
+		left join user u on u.id = r.user_id
+		where r.is_deleted = 0 and r.status = 0
+		and r.end_time >= #{startTime}
+		and r.end_time <![CDATA[<=]]> #{endTime}
+	</select>
+
+	<!-- 更新状态 -->
+	<update id="updateStatus">
+		update user_delay_deposit_record set status = #{status}, utime = now() where id = #{id}
+	</update>
+
+</mapper>

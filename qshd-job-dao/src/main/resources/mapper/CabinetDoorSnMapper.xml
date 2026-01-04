@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gizwits.lease.device.dao.CabinetDoorSnDao">
+
+	<!-- 通用查询映射结果 -->
+	<resultMap id="BaseResultMap" type="com.gizwits.lease.device.entity.CabinetDoorSn">
+		<id column="id" property="id" />
+		<result column="ctime" property="ctime" />
+		<result column="door_id" property="doorId" />
+		<result column="name" property="name" />
+		<result column="sn" property="sn" />
+		<result column="door_enable" property="doorEnable" />
+		<result column="energy_left" property="energyLeft" />
+		<result column="mac" property="mac" />
+	</resultMap>
+
+</mapper>

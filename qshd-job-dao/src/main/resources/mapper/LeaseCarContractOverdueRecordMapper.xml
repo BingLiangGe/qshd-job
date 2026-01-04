@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.gizwits.lease.leasecar.dao.LeaseCarContractOverdueRecordDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.gizwits.lease.leasecar.entity.LeaseCarContractOverdueRecord" id="leaseCarContractOverdueRecordMap">
+        <result property="id" column="id"/>
+        <result property="contractNo" column="contract_no"/>
+        <result property="userId" column="user_id"/>
+        <result property="overdueAmount" column="overdue_amount"/>
+        <result property="ctime" column="ctime"/>
+        <result property="remarks" column="remarks"/>
+        <result property="isDeleted" column="is_deleted"/>
+    </resultMap>
+
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <sql id="querySql">
+        id, contract_no, user_id, overdue_amount, ctime, remarks, is_deleted
+    </sql>
+
+
+	<!-- 可根据自己的需求，是否要使用 -->
+	<sql id="querySqlByAlias">
+        id as id,
+        contract_no as contractNo,
+        user_id as userId,
+        overdue_amount as overdueAmount,
+        ctime as ctime,
+        remarks as remarks,
+        is_deleted as isDeleted
+    </sql>
+
+
+</mapper>

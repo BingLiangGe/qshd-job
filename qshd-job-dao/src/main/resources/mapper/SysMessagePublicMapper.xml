@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gizwits.lease.message.dao.SysMessagePublicDao">
+
+	<!-- 通用查询映射结果 -->
+	<resultMap id="BaseResultMap" type="com.gizwits.lease.message.entity.SysMessagePublic">
+		<id column="id" property="id" />
+		<result column="ctime" property="ctime" />
+		<result column="push_stattime" property="pushStattime" />
+		<result column="push_endtime" property="pushEndtime" />
+		<result column="title" property="title" />
+		<result column="content" property="content" />
+		<result column="is_send" property="isSend" />
+		<result column="is_deleted" property="isDeleted" />
+		<result column="status" property="status" />
+		<result column="status_desc" property="statusDesc" />
+		<result column="push_type" property="pushType" />
+		<result column="push_type_desc" property="pushTypeDesc" />
+		<result column="form_id" property="formId" />
+		<result column="from_name" property="fromName" />
+		<result column="province" property="province" />
+		<result column="city" property="city" />
+		<result column="push_h5_url" property="pushH5Url" />
+		<result column="push_app_url" property="pushAppUrl" />
+		<result column="push_range" property="pushRange" />
+		<result column="push_range_desc" property="pushRangeDesc" />
+		<result column="is_send_all" property="isSendAll" />
+		<result column="push_total" property="pushTotal" />
+		<result column="read_total" property="readTotal" />
+		<result column="no_read_total" property="noReadTotal" />
+	</resultMap>
+
+</mapper>

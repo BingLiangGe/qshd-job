@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gizwits.lease.dms.dao.DmsBatteryLoseStatisticsRecordMapper">
+
+
+	<!-- 查询疑似丢失列表 -->
+	<select id="queryDmsBatteryLoseList" resultType="com.gizwits.lease.dms.dto.DmsBatteryLoseStatisticsRecordDTO">
+		select
+			b.bar_code as barCode,
+			b.city,
+			b.mac,
+			b.battery_soc as lastReportSoc
+		from dms_battery b where b.is_cancellation = 1 and b.is_deleted = 0 and length(b.bar_code) > 5
+		-- 统计电池表中的  柜子中 和 订单中
+		and b.status in (2, 3)
+		and b.bar_code not in (
+		  -- 排除 柜子快照中的 电池
+			select d.barsn from device_ext_cabinet_door d where d.is_deleted = 0 and length(d.barsn) > 5 group by d.barsn
+		)
+		and b.bar_code not in (
+			-- 排除 正在进行订单中的 电池
+			select o.bar_sn from order_base o where o.is_deleted = 0 and o.order_status = 4 and length(o.bar_sn) > 5 group by o.bar_sn
+		)
+		order by b.utime desc
+	</select>
+
+
+	<!-- 查询电池最后的订单相关信息 -->
+	<select id="queryBatteryLastOrderInfo" resultType="com.gizwits.lease.dms.dto.DmsBatteryLoseStatisticsRecordDTO">
+		select
+			ob.bar_sn as barCode,
+			ob.order_status as lastStatus,
+			ob.user_id as lastUserId,
+			u.mobile as contact
+		from order_base ob
+		left join user u on u.id = ob.user_id
+			where ob.is_deleted = 0 and ob.bar_sn = #{barCode}
+			order by ob.utime desc
+			limit 1
+	</select>
+
+
+	<!-- 统计某个时间段内的疑似丢失记录数 -->
+	<select id="queryDmsBatteryLoseNum" resultType="int">
+		select count(1) from dms_battery_lose_statistics_record r
+		where r.is_deleted = 0
+		and r.ctime > #{startTime} and r.ctime <![CDATA[<=]]> #{endTime}
+		<if test=" status!= null and status != '' ">
+			and status = #{status}
+		</if>
+	</select>
+
+
+	<!-- 查询 某时间的段 统计记录 -->
+	<select id="queryStatisticsRecordList" resultType="com.gizwits.lease.dms.dto.DmsBatteryLoseStatisticsRecordDTO">
+		select
+			sr.bar_code as barCode,
+			sr.ctime
+		from dms_battery_lose_statistics_record sr
+		where sr.is_deleted = 0
+		and sr.ctime > #{startTime}
+		and sr.ctime <![CDATA[<=]]> #{endTime}
+		and sr.bar_code in
+		<foreach collection="barCodeList" item="barCode" open="(" separator="," close=")">
+			#{barCode}
+		</foreach>
+	</select>
+
+
+	<!-- 查询 某时间的段 电池的状态变更记录次数 -->
+	<select id="queryDmsStatusUpdateRecordCount" resultType="int">
+		select count(1) from dms_battery_status_update_record
+		where bar_code = #{barCode}
+		and ctime > #{startTime} and ctime <![CDATA[<=]]> #{endTime}
+	</select>
+
+
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gizwits.lease.message.dao.OverdueRecordDao">
+
+	<!-- 通用查询映射结果 -->
+	<resultMap id="BaseResultMap" type="com.gizwits.lease.message.entity.OverdueRecord">
+		<id column="id" property="id" />
+		<result column="ctime" property="ctime" />
+		<result column="utime" property="utime" />
+		<result column="order_no" property="orderNo" />
+		<result column="user_id" property="userId" />
+		<result column="revert_type" property="revertType" />
+		<result column="send_at_ten" property="sendAtTen" />
+		<result column="send_at_ten" property="sendAtFifteen" />
+		<result column="send_at_eleven" property="sendAtEleven" />
+		<result column="valid_time" property="validTime" />
+		<result column="mobile" property="mobile" />
+		<result column="bar_code" property="barCode" />
+	</resultMap>
+
+</mapper>
